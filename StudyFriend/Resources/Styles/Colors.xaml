@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ═══ COSMIC PALETTE ═══ -->
+    <!-- Deep space backgrounds -->
+    <Color x:Key="DeepSpace">#050818</Color>
+    <Color x:Key="SpaceVoid">#0A0E27</Color>
+    <Color x:Key="NebulaDark">#1A1F4E</Color>
+    <Color x:Key="NebulaMid">#2D2470</Color>
+
+    <!-- Stars & text -->
+    <Color x:Key="StarWhite">#F5F7FF</Color>
+    <Color x:Key="StarDim">#A8B2D9</Color>
+    <Color x:Key="StarFaded">#5C6BAA</Color>
+
+    <!-- Plasma accents -->
+    <Color x:Key="CosmicPurple">#7209B7</Color>
+    <Color x:Key="CosmicPink">#F72585</Color>
+    <Color x:Key="CosmicCyan">#4CC9F0</Color>
+    <Color x:Key="CosmicTeal">#4ECDC4</Color>
+
+    <!-- Status -->
+    <Color x:Key="SuccessGreen">#06D6A0</Color>
+    <Color x:Key="WarningAmber">#FFB627</Color>
+    <Color x:Key="DangerRed">#EF476F</Color>
+
+    <!-- Card grade buttons (Anki-style) -->
+    <Color x:Key="GradeAgain">#EF476F</Color>
+    <Color x:Key="GradeHard">#FFB627</Color>
+    <Color x:Key="GradeGood">#06D6A0</Color>
+    <Color x:Key="GradeEasy">#4CC9F0</Color>
+
+    <!-- Brushes -->
+    <SolidColorBrush x:Key="DeepSpaceBrush" Color="{StaticResource DeepSpace}" />
+    <SolidColorBrush x:Key="SpaceVoidBrush" Color="{StaticResource SpaceVoid}" />
+    <SolidColorBrush x:Key="NebulaDarkBrush" Color="{StaticResource NebulaDark}" />
+    <SolidColorBrush x:Key="StarWhiteBrush" Color="{StaticResource StarWhite}" />
+    <SolidColorBrush x:Key="StarDimBrush" Color="{StaticResource StarDim}" />
+    <SolidColorBrush x:Key="CosmicPurpleBrush" Color="{StaticResource CosmicPurple}" />
+    <SolidColorBrush x:Key="CosmicPinkBrush" Color="{StaticResource CosmicPink}" />
+    <SolidColorBrush x:Key="CosmicCyanBrush" Color="{StaticResource CosmicCyan}" />
+
+    <!-- Gradients -->
+    <LinearGradientBrush x:Key="NebulaGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource SpaceVoid}" Offset="0.0" />
+        <GradientStop Color="{StaticResource NebulaDark}" Offset="0.5" />
+        <GradientStop Color="{StaticResource NebulaMid}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PlasmaGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="{StaticResource CosmicPurple}" Offset="0.0" />
+        <GradientStop Color="{StaticResource CosmicPink}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="CyanPurpleGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource CosmicCyan}" Offset="0.0" />
+        <GradientStop Color="{StaticResource CosmicPurple}" Offset="1.0" />
+    </LinearGradientBrush>
+
+</ResourceDictionary>

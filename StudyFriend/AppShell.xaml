@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:StudyFriend.Views"
+       x:Class="StudyFriend.AppShell"
+       FlyoutBehavior="Disabled">
+
+    <TabBar>
+        <ShellContent Title="Talie"
+                      Icon="🚀"
+                      ContentTemplate="{DataTemplate views:DecksPage}"
+                      Route="decks" />
+
+        <ShellContent Title="Podróż"
+                      Icon="🌌"
+                      ContentTemplate="{DataTemplate views:CosmicProgressPage}"
+                      Route="progress" />
+
+        <ShellContent Title="Statystyki"
+                      Icon="📊"
+                      ContentTemplate="{DataTemplate views:StatsPage}"
+                      Route="stats" />
+    </TabBar>
+
+</Shell>

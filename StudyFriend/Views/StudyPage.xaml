@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:StudyFriend.ViewModels"
+             x:Class="StudyFriend.Views.StudyPage"
+             x:DataType="vm:StudyViewModel"
+             Title="{Binding DeckName}"
+             Shell.NavBarHasShadow="False">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16">
+
+        <!-- Top progress bar -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Margin="0,0,0,12">
+            <Label Grid.Column="0"
+                   Text="{Binding ReviewedCount, StringFormat='✓ {0}'}"
+                   Style="{StaticResource MutedLabel}"
+                   TextColor="{StaticResource SuccessGreen}"
+                   VerticalOptions="Center" />
+            <ProgressBar Grid.Column="1"
+                         Progress="{Binding SessionKilometers, Converter={StaticResource KmToProgressConverter}}"
+                         VerticalOptions="Center" />
+            <Label Grid.Column="2"
+                   Text="{Binding SessionKilometers, StringFormat='🚀 +{0:N0} km'}"
+                   Style="{StaticResource MutedLabel}"
+                   TextColor="{StaticResource CosmicCyan}"
+                   VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Card area -->
+        <Grid Grid.Row="1">
+
+            <!-- Loading -->
+            <ActivityIndicator IsVisible="{Binding IsLoading}"
+                               IsRunning="{Binding IsLoading}"
+                               Color="{StaticResource CosmicCyan}"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center" />
+
+            <!-- Session finished -->
+            <VerticalStackLayout IsVisible="{Binding IsSessionFinished}"
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="Center"
+                                 Spacing="20"
+                                 Padding="32">
+                <Label Text="🌟"
+                       FontSize="80"
+                       HorizontalOptions="Center" />
+                <Label Text="{Binding SessionSummary}"
+                       Style="{StaticResource HeadingLabel}"
+                       FontSize="20"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center" />
+                <Button Text="← Powrót"
+                        Style="{StaticResource PrimaryButton}"
+                        Command="{Binding FinishCommand}"
+                        WidthRequest="200" />
+            </VerticalStackLayout>
+
+            <!-- Active card -->
+            <Border x:Name="CardBorder"
+                    Style="{StaticResource CosmicCard}"
+                    Padding="24"
+                    IsVisible="{Binding CurrentCard, Converter={StaticResource IsNotNullConverter}}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ShowAnswerCommand}" />
+                </Border.GestureRecognizers>
+
+                <Grid RowDefinitions="Auto,*,Auto">
+
+                    <!-- Front label header -->
+                    <Label Grid.Row="0"
+                           Text="PYTANIE"
+                           Style="{StaticResource MutedLabel}"
+                           FontSize="11"
+                           TextColor="{StaticResource StarFaded}" />
+
+                    <!-- Card content -->
+                    <ScrollView Grid.Row="1" VerticalOptions="Fill" Margin="0,12">
+                        <VerticalStackLayout Spacing="20" VerticalOptions="Center">
+                            <Label Text="{Binding CurrentCard.Front}"
+                                   Style="{StaticResource HeadingLabel}"
+                                   FontSize="24"
+                                   HorizontalTextAlignment="Center" />
+
+                            <BoxView IsVisible="{Binding IsAnswerVisible}"
+                                     HeightRequest="1"
+                                     BackgroundColor="{StaticResource NebulaMid}"
+                                     HorizontalOptions="Fill" />
+
+                            <Label IsVisible="{Binding IsAnswerVisible}"
+                                   Text="{Binding CurrentCard.Back}"
+                                   Style="{StaticResource BodyLabel}"
+                                   FontSize="20"
+                                   TextColor="{StaticResource CosmicCyan}"
+                                   HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </ScrollView>
+
+                    <!-- Hint -->
+                    <Label Grid.Row="2"
+                           Text="Tknij żeby zobaczyć odpowiedź"
+                           Style="{StaticResource MutedLabel}"
+                           FontSize="12"
+                           HorizontalOptions="Center"
+                           IsVisible="{Binding IsAnswerVisible, Converter={StaticResource InvertedBoolConverter}}" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Grade buttons -->
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,*,*,*"
+              ColumnSpacing="6"
+              Margin="0,12,0,0"
+              IsVisible="{Binding IsAnswerVisible}">
+
+            <Button Grid.Column="0"
+                    BackgroundColor="{StaticResource GradeAgain}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="14"
+                    HeightRequest="64"
+                    Padding="0"
+                    Command="{Binding GradeCommand}"
+                    CommandParameter="Again">
+                <Button.ImageSource>
+                    <FontImageSource />
+                </Button.ImageSource>
+            </Button>
+            <VerticalStackLayout Grid.Column="0" InputTransparent="True" VerticalOptions="Center" Spacing="0">
+                <Label Text="Znowu" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" FontSize="14" />
+                <Label Text="{Binding AgainPreview}" TextColor="White" HorizontalOptions="Center" FontSize="11" Opacity="0.85" />
+            </VerticalStackLayout>
+
+            <Button Grid.Column="1"
+                    BackgroundColor="{StaticResource GradeHard}"
+                    TextColor="Black"
+                    FontAttributes="Bold"
+                    CornerRadius="14"
+                    HeightRequest="64"
+                    Padding="0"
+                    Command="{Binding GradeCommand}"
+                    CommandParameter="Hard" />
+            <VerticalStackLayout Grid.Column="1" InputTransparent="True" VerticalOptions="Center" Spacing="0">
+                <Label Text="Trudne" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center" FontSize="14" />
+                <Label Text="{Binding HardPreview}" TextColor="Black" HorizontalOptions="Center" FontSize="11" Opacity="0.85" />
+            </VerticalStackLayout>
+
+            <Button Grid.Column="2"
+                    BackgroundColor="{StaticResource GradeGood}"
+                    TextColor="Black"
+                    FontAttributes="Bold"
+                    CornerRadius="14"
+                    HeightRequest="64"
+                    Padding="0"
+                    Command="{Binding GradeCommand}"
+                    CommandParameter="Good" />
+            <VerticalStackLayout Grid.Column="2" InputTransparent="True" VerticalOptions="Center" Spacing="0">
+                <Label Text="Dobrze" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center" FontSize="14" />
+                <Label Text="{Binding GoodPreview}" TextColor="Black" HorizontalOptions="Center" FontSize="11" Opacity="0.85" />
+            </VerticalStackLayout>
+
+            <Button Grid.Column="3"
+                    BackgroundColor="{StaticResource GradeEasy}"
+                    TextColor="Black"
+                    FontAttributes="Bold"
+                    CornerRadius="14"
+                    HeightRequest="64"
+                    Padding="0"
+                    Command="{Binding GradeCommand}"
+                    CommandParameter="Easy" />
+            <VerticalStackLayout Grid.Column="3" InputTransparent="True" VerticalOptions="Center" Spacing="0">
+                <Label Text="Łatwe" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center" FontSize="14" />
+                <Label Text="{Binding EasyPreview}" TextColor="Black" HorizontalOptions="Center" FontSize="11" Opacity="0.85" />
+            </VerticalStackLayout>
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

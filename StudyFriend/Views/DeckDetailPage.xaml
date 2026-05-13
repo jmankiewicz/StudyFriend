@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:StudyFriend.ViewModels"
+             xmlns:models="clr-namespace:StudyFriend.Models"
+             x:Class="StudyFriend.Views.DeckDetailPage"
+             x:DataType="vm:DeckDetailViewModel"
+             Title="{Binding DeckName}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Header with stats -->
+        <Border Grid.Row="0"
+                Style="{StaticResource CosmicCard}"
+                Margin="16,12,16,0">
+            <Grid ColumnDefinitions="*,*,*">
+                <VerticalStackLayout Grid.Column="0" Spacing="2" HorizontalOptions="Center">
+                    <Label Text="{Binding Flashcards.Count}"
+                           Style="{StaticResource HeadingLabel}"
+                           FontSize="24"
+                           HorizontalOptions="Center" />
+                    <Label Text="📚 fiszki"
+                           Style="{StaticResource MutedLabel}"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="2" HorizontalOptions="Center">
+                    <Label Text="{Binding DueCount}"
+                           Style="{StaticResource HeadingLabel}"
+                           FontSize="24"
+                           TextColor="{StaticResource WarningAmber}"
+                           HorizontalOptions="Center" />
+                    <Label Text="⏰ do nauki"
+                           Style="{StaticResource MutedLabel}"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2" Spacing="2" HorizontalOptions="Center">
+                    <Label Text="{Binding Deck.NewCards}"
+                           Style="{StaticResource HeadingLabel}"
+                           FontSize="24"
+                           TextColor="{StaticResource CosmicCyan}"
+                           HorizontalOptions="Center" />
+                    <Label Text="✨ nowe"
+                           Style="{StaticResource MutedLabel}"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- Empty state -->
+        <VerticalStackLayout Grid.Row="1"
+                             IsVisible="{Binding IsEmpty}"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="12"
+                             Padding="32">
+            <Label Text="📝"
+                   FontSize="56"
+                   HorizontalOptions="Center" />
+            <Label Text="Brak fiszek"
+                   Style="{StaticResource HeadingLabel}"
+                   HorizontalOptions="Center" />
+            <Label Text="Dodaj pierwszą fiszkę ręcznie lub zaimportuj z pliku .txt"
+                   Style="{StaticResource SubheadingLabel}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <!-- Cards list -->
+        <RefreshView Grid.Row="1"
+                     IsVisible="{Binding IsEmpty, Converter={StaticResource InvertedBoolConverter}}"
+                     IsRefreshing="{Binding IsBusy}"
+                     Command="{Binding LoadCommand}"
+                     RefreshColor="{StaticResource CosmicCyan}">
+            <CollectionView ItemsSource="{Binding Flashcards}"
+                            SelectionMode="None"
+                            Margin="16,8,16,8">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Flashcard">
+                        <Border Style="{StaticResource CosmicCard}"
+                                Margin="0,4">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding Front}"
+                                       Style="{StaticResource BodyLabel}"
+                                       FontAttributes="Bold"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="2" />
+
+                                <Label Grid.Row="1" Grid.Column="0"
+                                       Text="{Binding Back}"
+                                       Style="{StaticResource MutedLabel}"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="1"
+                                       Margin="0,4,0,0" />
+
+                                <Button Grid.Row="0" Grid.Column="1" Grid.RowSpan="2"
+                                        Text="🗑"
+                                        FontSize="14"
+                                        BackgroundColor="Transparent"
+                                        TextColor="{StaticResource StarFaded}"
+                                        WidthRequest="40"
+                                        HeightRequest="40"
+                                        Padding="0"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DeckDetailViewModel}}, Path=DeleteCardCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Bottom action bar -->
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,*,*"
+              ColumnSpacing="8"
+              Padding="16,8,16,16">
+            <Button Grid.Column="0"
+                    Text="📥 Import"
+                    Style="{StaticResource SecondaryButton}"
+                    Command="{Binding ImportCommand}" />
+            <Button Grid.Column="1"
+                    Text="+ Fiszka"
+                    Style="{StaticResource SecondaryButton}"
+                    Command="{Binding AddCardCommand}" />
+            <Button Grid.Column="2"
+                    Text="🚀 Ucz się"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding StartStudyCommand}" />
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:StudyFriend.ViewModels"
+             xmlns:drawables="clr-namespace:StudyFriend.Drawables"
+             x:Class="StudyFriend.Views.StatsPage"
+             x:DataType="vm:StatsViewModel"
+             Title="Statystyki">
+
+    <ContentPage.Resources>
+        <drawables:ActivityChartDrawable x:Key="ActivityDrawable" />
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="16" Padding="16">
+
+            <!-- Top KPI grid -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="*,*" ColumnSpacing="12" RowSpacing="12">
+
+                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource CosmicCard}">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="🚀 KOSMOS" Style="{StaticResource MutedLabel}" FontSize="10" />
+                        <Label Text="{Binding TotalKilometersDisplay}"
+                               Style="{StaticResource HeadingLabel}"
+                               FontSize="24"
+                               TextColor="{StaticResource CosmicCyan}" />
+                        <Label Text="km łącznie" Style="{StaticResource MutedLabel}" FontSize="11" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource CosmicCard}">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="🔥 STREAK" Style="{StaticResource MutedLabel}" FontSize="10" />
+                        <Label Text="{Binding CurrentStreak}"
+                               Style="{StaticResource HeadingLabel}"
+                               FontSize="24"
+                               TextColor="{StaticResource WarningAmber}" />
+                        <Label Text="dni z rzędu" Style="{StaticResource MutedLabel}" FontSize="11" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource CosmicCard}">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="📚 FISZKI" Style="{StaticResource MutedLabel}" FontSize="10" />
+                        <Label Text="{Binding TotalCards}"
+                               Style="{StaticResource HeadingLabel}"
+                               FontSize="24" />
+                        <Label Text="w bibliotece" Style="{StaticResource MutedLabel}" FontSize="11" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource CosmicCard}">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="✅ POWTÓRKI" Style="{StaticResource MutedLabel}" FontSize="10" />
+                        <Label Text="{Binding TotalReviews}"
+                               Style="{StaticResource HeadingLabel}"
+                               FontSize="24"
+                               TextColor="{StaticResource SuccessGreen}" />
+                        <Label Text="łącznie" Style="{StaticResource MutedLabel}" FontSize="11" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <!-- Activity chart -->
+            <Border Style="{StaticResource CosmicCard}">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0"
+                               Text="📊 Aktywność (30 dni)"
+                               Style="{StaticResource BodyLabel}"
+                               FontAttributes="Bold" />
+                        <Label Grid.Column="1"
+                               Text="{Binding ReviewsThisWeek, StringFormat='Ten tydzień: {0}'}"
+                               Style="{StaticResource MutedLabel}" />
+                    </Grid>
+                    <GraphicsView x:Name="ActivityChart"
+                                  Drawable="{StaticResource ActivityDrawable}"
+                                  HeightRequest="80" />
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                        <Label Grid.Column="0" Text="30 dni temu" Style="{StaticResource MutedLabel}" FontSize="10" />
+                        <Label Grid.Column="1" Text="•" Style="{StaticResource MutedLabel}" FontSize="10" />
+                        <Label Grid.Column="2" Text="dziś" Style="{StaticResource MutedLabel}" FontSize="10" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Grade breakdown -->
+            <Border Style="{StaticResource CosmicCard}">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0"
+                               Text="🎯 Skuteczność"
+                               Style="{StaticResource BodyLabel}"
+                               FontAttributes="Bold" />
+                        <Label Grid.Column="1"
+                               Text="{Binding AccuracyPercent, StringFormat='{0:N1}%'}"
+                               Style="{StaticResource HeadingLabel}"
+                               FontSize="18"
+                               TextColor="{StaticResource SuccessGreen}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <BoxView HeightRequest="4"
+                                     BackgroundColor="{StaticResource GradeAgain}"
+                                     HorizontalOptions="Fill" />
+                            <Label Text="Znowu" Style="{StaticResource MutedLabel}" FontSize="10" HorizontalOptions="Center" />
+                            <Label Text="{Binding AgainCount}"
+                                   Style="{StaticResource BodyLabel}"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <BoxView HeightRequest="4"
+                                     BackgroundColor="{StaticResource GradeHard}"
+                                     HorizontalOptions="Fill" />
+                            <Label Text="Trudne" Style="{StaticResource MutedLabel}" FontSize="10" HorizontalOptions="Center" />
+                            <Label Text="{Binding HardCount}"
+                                   Style="{StaticResource BodyLabel}"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="2" Spacing="4">
+                            <BoxView HeightRequest="4"
+                                     BackgroundColor="{StaticResource GradeGood}"
+                                     HorizontalOptions="Fill" />
+                            <Label Text="Dobrze" Style="{StaticResource MutedLabel}" FontSize="10" HorizontalOptions="Center" />
+                            <Label Text="{Binding GoodCount}"
+                                   Style="{StaticResource BodyLabel}"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="3" Spacing="4">
+                            <BoxView HeightRequest="4"
+                                     BackgroundColor="{StaticResource GradeEasy}"
+                                     HorizontalOptions="Fill" />
+                            <Label Text="Łatwe" Style="{StaticResource MutedLabel}" FontSize="10" HorizontalOptions="Center" />
+                            <Label Text="{Binding EasyCount}"
+                                   Style="{StaticResource BodyLabel}"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Top decks -->
+            <Border Style="{StaticResource CosmicCard}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="🏆 Top talie"
+                           Style="{StaticResource BodyLabel}"
+                           FontAttributes="Bold" />
+
+                    <CollectionView ItemsSource="{Binding TopDecks}"
+                                    SelectionMode="None"
+                                    HeightRequest="200">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DeckStat">
+                                <Grid ColumnDefinitions="*,Auto,Auto"
+                                      ColumnSpacing="12"
+                                      Padding="0,6">
+                                    <Label Grid.Column="0"
+                                           Text="{Binding Name}"
+                                           Style="{StaticResource BodyLabel}"
+                                           VerticalOptions="Center"
+                                           LineBreakMode="TailTruncation" />
+                                    <Label Grid.Column="1"
+                                           Text="{Binding ReviewCount, StringFormat='{0}×'}"
+                                           Style="{StaticResource MutedLabel}"
+                                           TextColor="{StaticResource CosmicCyan}"
+                                           VerticalOptions="Center" />
+                                    <Label Grid.Column="2"
+                                           Text="{Binding KilometersDisplay}"
+                                           Style="{StaticResource MutedLabel}"
+                                           VerticalOptions="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Empty hint when no data -->
+            <Label Text="Zacznij się uczyć żeby zobaczyć więcej statystyk! 🚀"
+                   Style="{StaticResource MutedLabel}"
+                   HorizontalOptions="Center"
+                   IsVisible="{Binding TotalReviews, Converter={StaticResource IsZeroConverter}}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:StudyFriend.ViewModels"
+             x:Class="StudyFriend.Views.ImportPage"
+             x:DataType="vm:ImportViewModel"
+             Title="Import fiszek">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Header info -->
+            <Border Style="{StaticResource CosmicCard}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="📥 Import do talii"
+                           Style="{StaticResource HeadingLabel}"
+                           FontSize="18" />
+                    <Label Text="{Binding DeckName, StringFormat='→ {0}'}"
+                           Style="{StaticResource SubheadingLabel}"
+                           TextColor="{StaticResource CosmicCyan}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Format help -->
+            <Border Style="{StaticResource CosmicCard}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="ℹ️ Format pliku"
+                           Style="{StaticResource BodyLabel}"
+                           FontAttributes="Bold" />
+                    <Label Text="Każda linia to jedna fiszka w formacie:"
+                           Style="{StaticResource MutedLabel}" />
+                    <Border BackgroundColor="{StaticResource DeepSpace}"
+                            Stroke="{StaticResource NebulaMid}"
+                            StrokeThickness="1"
+                            Padding="12">
+                        <Label FontFamily="Courier"
+                               FontSize="13"
+                               TextColor="{StaticResource CosmicCyan}">
+                            <Label.Text>Polska;Warszawa
+Niemcy;Berlin
+"Tekst z ; w środku";"Odpowiedź"
+# To jest komentarz - linia pominięta</Label.Text>
+                        </Label>
+                    </Border>
+                    <Label Text="• Separator: średnik (;) lub tabulator"
+                           Style="{StaticResource MutedLabel}" />
+                    <Label Text="• Cudzysłowy chronią średnik wewnątrz tekstu"
+                           Style="{StaticResource MutedLabel}" />
+                    <Label Text="• Linie zaczynające się od # są pomijane"
+                           Style="{StaticResource MutedLabel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Pick file button -->
+            <Button Text="📂 Wybierz plik .txt"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding PickFileCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+
+            <!-- Divider -->
+            <Grid ColumnDefinitions="*,Auto,*" Margin="0,4">
+                <BoxView Grid.Column="0"
+                         BackgroundColor="{StaticResource NebulaMid}"
+                         HeightRequest="1"
+                         VerticalOptions="Center" />
+                <Label Grid.Column="1"
+                       Text="albo wklej tekst"
+                       Style="{StaticResource MutedLabel}"
+                       Margin="12,0" />
+                <BoxView Grid.Column="2"
+                         BackgroundColor="{StaticResource NebulaMid}"
+                         HeightRequest="1"
+                         VerticalOptions="Center" />
+            </Grid>
+
+            <!-- Paste area -->
+            <Border Stroke="{StaticResource NebulaMid}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    BackgroundColor="{StaticResource SpaceVoid}">
+                <Editor Text="{Binding PasteText}"
+                        Placeholder="Wklej tutaj fiszki w formacie Pytanie;Odpowiedź..."
+                        HeightRequest="160"
+                        AutoSize="TextChanges" />
+            </Border>
+
+            <Button Text="✨ Importuj wklejony tekst"
+                    Style="{StaticResource SecondaryButton}"
+                    Command="{Binding ImportPastedCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+
+            <!-- Loading indicator -->
+            <ActivityIndicator IsVisible="{Binding IsBusy}"
+                               IsRunning="{Binding IsBusy}"
+                               Color="{StaticResource CosmicCyan}" />
+
+            <!-- Result -->
+            <Border Style="{StaticResource CosmicCard}"
+                    IsVisible="{Binding HasResult}"
+                    BackgroundColor="{StaticResource NebulaDark}">
+                <Label Text="{Binding StatusMessage}"
+                       Style="{StaticResource BodyLabel}" />
+            </Border>
+
+            <Button Text="← Wróć do talii"
+                    Style="{StaticResource SecondaryButton}"
+                    Command="{Binding GoBackCommand}"
+                    IsVisible="{Binding HasResult}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

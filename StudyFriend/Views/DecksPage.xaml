@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:StudyFriend.ViewModels"
+             xmlns:models="clr-namespace:StudyFriend.Models"
+             x:Class="StudyFriend.Views.DecksPage"
+             x:DataType="vm:DecksViewModel"
+             Title="Twoje talie">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- Empty state -->
+        <VerticalStackLayout Grid.Row="0"
+                             IsVisible="{Binding IsEmpty}"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="16"
+                             Padding="32">
+            <Label Text="🚀"
+                   FontSize="72"
+                   HorizontalOptions="Center" />
+            <Label Text="Brak talii"
+                   Style="{StaticResource HeadingLabel}"
+                   HorizontalOptions="Center" />
+            <Label Text="Dodaj swoją pierwszą talię, żeby rozpocząć kosmiczną podróż przez wiedzę."
+                   Style="{StaticResource SubheadingLabel}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <!-- Decks list -->
+        <RefreshView Grid.Row="0"
+                     IsVisible="{Binding IsEmpty, Converter={StaticResource InvertedBoolConverter}}"
+                     IsRefreshing="{Binding IsBusy}"
+                     Command="{Binding LoadCommand}"
+                     RefreshColor="{StaticResource CosmicCyan}">
+            <CollectionView ItemsSource="{Binding Decks}"
+                            SelectionMode="None"
+                            Margin="16,8,16,80">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Deck">
+                        <Border Style="{StaticResource CosmicCard}"
+                                Margin="0,6">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DecksViewModel}}, Path=OpenDeckCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding Name}"
+                                       Style="{StaticResource HeadingLabel}"
+                                       FontSize="18"
+                                       LineBreakMode="TailTruncation" />
+
+                                <!-- Delete button -->
+                                <Button Grid.Row="0" Grid.Column="1"
+                                        Text="🗑"
+                                        FontSize="16"
+                                        BackgroundColor="Transparent"
+                                        TextColor="{StaticResource StarFaded}"
+                                        WidthRequest="40"
+                                        HeightRequest="40"
+                                        Padding="0"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DecksViewModel}}, Path=DeleteDeckCommand}"
+                                        CommandParameter="{Binding .}" />
+
+                                <!-- Card stats -->
+                                <HorizontalStackLayout Grid.Row="1" Grid.ColumnSpan="2"
+                                                       Spacing="12"
+                                                       Margin="0,4,0,0">
+                                    <Label Text="{Binding TotalCards, StringFormat='📚 {0}'}"
+                                           Style="{StaticResource MutedLabel}" />
+                                    <Label Text="{Binding NewCards, StringFormat='✨ {0} nowe'}"
+                                           Style="{StaticResource MutedLabel}"
+                                           TextColor="{StaticResource CosmicCyan}" />
+                                    <Label Text="{Binding DueToday, StringFormat='⏰ {0} dziś'}"
+                                           Style="{StaticResource MutedLabel}"
+                                           TextColor="{StaticResource WarningAmber}" />
+                                </HorizontalStackLayout>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Floating Add Button -->
+        <Button Grid.Row="0"
+                Text="+ Nowa talia"
+                Style="{StaticResource PrimaryButton}"
+                Command="{Binding AddDeckCommand}"
+                HorizontalOptions="Center"
+                VerticalOptions="End"
+                WidthRequest="200"
+                Margin="0,0,0,16" />
+
+    </Grid>
+
+</ContentPage>

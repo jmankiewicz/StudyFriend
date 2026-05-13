@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:StudyFriend.ViewModels"
+             xmlns:drawables="clr-namespace:StudyFriend.Drawables"
+             x:Class="StudyFriend.Views.CosmicProgressPage"
+             x:DataType="vm:CosmicProgressViewModel"
+             Title="Twoja podróż">
+
+    <ContentPage.Resources>
+        <drawables:CosmicJourneyDrawable x:Key="JourneyDrawable" />
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="16" Padding="16">
+
+            <!-- Header: total distance -->
+            <VerticalStackLayout Spacing="4" HorizontalOptions="Center" Margin="0,8,0,0">
+                <Label Text="🚀 Łącznie przebyte"
+                       Style="{StaticResource MutedLabel}"
+                       HorizontalOptions="Center" />
+                <Label Text="{Binding TotalKilometersDisplay}"
+                       Style="{StaticResource DisplayLabel}"
+                       FontSize="36"
+                       TextColor="{StaticResource CosmicCyan}"
+                       HorizontalOptions="Center" />
+                <Label Text="{Binding ReviewCountToday, StringFormat='Dziś: {0} fiszek'}"
+                       Style="{StaticResource MutedLabel}"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Cosmic canvas -->
+            <Border StrokeShape="RoundRectangle 16"
+                    Stroke="{StaticResource NebulaMid}"
+                    StrokeThickness="1"
+                    HeightRequest="240"
+                    Padding="0">
+                <GraphicsView x:Name="JourneyView"
+                              Drawable="{StaticResource JourneyDrawable}" />
+            </Border>
+
+            <!-- Current + Next cards -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                <Border Grid.Column="0" Style="{StaticResource CosmicCard}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="JESTEŚ TUTAJ"
+                               Style="{StaticResource MutedLabel}"
+                               FontSize="10"
+                               TextColor="{StaticResource SuccessGreen}" />
+                        <Label Text="{Binding CurrentMilestoneEmoji}"
+                               FontSize="36" />
+                        <Label Text="{Binding CurrentMilestoneName}"
+                               Style="{StaticResource HeadingLabel}"
+                               FontSize="16" />
+                        <Label Text="{Binding CurrentMilestoneDesc}"
+                               Style="{StaticResource MutedLabel}"
+                               FontSize="11"
+                               LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CosmicCard}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="NASTĘPNY CEL"
+                               Style="{StaticResource MutedLabel}"
+                               FontSize="10"
+                               TextColor="{StaticResource CosmicCyan}" />
+                        <Label Text="{Binding NextMilestoneEmoji}"
+                               FontSize="36"
+                               Opacity="0.7" />
+                        <Label Text="{Binding NextMilestoneName}"
+                               Style="{StaticResource HeadingLabel}"
+                               FontSize="16" />
+                        <Label Text="{Binding DistanceToNext, StringFormat='Pozostało: {0}'}"
+                               Style="{StaticResource MutedLabel}"
+                               FontSize="11" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Progress to next milestone -->
+            <VerticalStackLayout Spacing="6" IsVisible="{Binding IsFinalDestination, Converter={StaticResource InvertedBoolConverter}}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0"
+                           Text="{Binding CurrentMilestoneName, StringFormat='{0} →'}"
+                           Style="{StaticResource MutedLabel}" />
+                    <Label Grid.Column="1"
+                           Text="{Binding NextMilestoneName}"
+                           Style="{StaticResource MutedLabel}" />
+                </Grid>
+                <ProgressBar Progress="{Binding ProgressToNext}" HeightRequest="6" />
+            </VerticalStackLayout>
+
+            <!-- Final destination state -->
+            <Border Style="{StaticResource CosmicCard}"
+                    IsVisible="{Binding IsFinalDestination}">
+                <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                    <Label Text="🏆"
+                           FontSize="48"
+                           HorizontalOptions="Center" />
+                    <Label Text="Mistrzowski poziom!"
+                           Style="{StaticResource HeadingLabel}"
+                           HorizontalOptions="Center" />
+                    <Label Text="Dotarłeś na koniec wszechświata."
+                           Style="{StaticResource MutedLabel}"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Milestones list -->
+            <Label Text="Mapa podróży"
+                   Style="{StaticResource HeadingLabel}"
+                   FontSize="18"
+                   Margin="0,8,0,0" />
+
+            <CollectionView ItemsSource="{Binding Milestones}"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:MilestoneVm">
+                        <Border Style="{StaticResource CosmicCard}"
+                                Margin="0,4"
+                                Opacity="{Binding Opacity}">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                <Label Grid.Column="0"
+                                       Text="{Binding Emoji}"
+                                       FontSize="32"
+                                       VerticalOptions="Center" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Name}"
+                                           Style="{StaticResource BodyLabel}"
+                                           FontAttributes="Bold" />
+                                    <Label Text="{Binding Description}"
+                                           Style="{StaticResource MutedLabel}"
+                                           FontSize="11"
+                                           LineBreakMode="WordWrap" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="2" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding DistanceDisplay}"
+                                           Style="{StaticResource MutedLabel}"
+                                           FontSize="11"
+                                           HorizontalOptions="End" />
+                                    <Label Text="✓"
+                                           IsVisible="{Binding IsReached}"
+                                           TextColor="{StaticResource SuccessGreen}"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="End" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
